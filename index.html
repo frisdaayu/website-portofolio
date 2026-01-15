@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio</title>
+    <style>
+        :root {
+    --primary:  #e4b084;
+    --bg: #b47848;
+    --main-color: #f0c8a5;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Josefin Sans", sans-serif;
+    background-color: var(--bg);
+    font-style: normal;
+    color: #ffff;
+    /*min-height: 5000px;*/  
+}
+
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 7%;
+    background-color: rgba(241, 163, 108, 0.8);
+    border-bottom: 1px solid  #986133;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+.navbar .navbar-logo {
+    font-size: 3rem;
+    font-weight: 400; 
+    font-style: italic;   
+    color: beige;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.navbar .navbar-logo:hover {
+    transform: scale(1.1);
+}
+
+.navbar .navbar-logo span {
+    text-shadow: 0 0 25px var(--main-color);
+    color: var(--main-color);
+}
+
+.navbar .navbar-nav a {
+    color: #ffff;
+    display: inline-block;
+    font-size: 1.2rem ;
+    margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover {
+    color: var(--bg);
+}
+
+.navbar .navbar-nav a::after {
+    content: '';
+    display: block;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.2rem solid var(--bg);
+    transform: scaleX(0);
+    transition: 0.2s linear;
+}
+
+.navbar .navbar-nav a:hover::after {
+    transform: scaleX(0.5);
+}
+
+.navbar .navbar-extra a {
+    color: #ffff;
+    margin: 0 0.5rem;
+}
+
+.navbar .navbar-extra a:hover {
+    color: var(--bg);
+}
+
+#hamberger-menu {
+    display: none;
+}
+
+
+/* Hero section */
+section{
+    min-height: 100vh;
+    padding: 10rem 12% 10rem;
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    gap: 1rem;
+}
+
+/*.hero::after{
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 30%;
+    bottom: 0;
+    background: linear-gradient(0deg, rgb(152, 97, 51) 8%, rgba(86, 96, 189, 0)50%);
+}*/
+.hero .content{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    text-align: left;
+    justify-content: center;
+    margin-top: 3rem;
+}
+span {
+    color: #cda990;
+}
+.hero .home-content h1 span{
+    color: #cda990;
+}
+.hero .home-content h3 {
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    font-size: 2.5rem;
+}
+.hero .home-content h1{
+    font-size: 5rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+    line-height: 1;
+}
+.hero .img-home {
+    border-radius: 50%;
+}
+.hero .img-home img{
+    position: relative;
+    width: 25vw;
+    border-radius: 50%;
+    top: 1rem;
+    box-shadow: 0 0 25px var(--main-color);
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+.hero .img-home img:hover {
+    box-shadow: 0 0 25px var(--main-color),
+                0 0 50px var(--main-color), 
+                0 0 100px var(--main-color);
+    transform: scale(1.1);
+}
+.hero .home-content p{
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    line-height: 1.8;
+    font-weight: 500;
+    max-width: 1000px;
+    text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+    color: #ffffff;
+}
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3.5rem;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    font-size: 2.5rem;
+    border-radius: 50%;
+    color: var(--main-color);
+    margin: 2rem 1rem 2rem;
+    transition: 0.3s ease-in-out;
+}
+.social-icons a:hover {
+    color : #fff;
+    transform: scale(1.3)translateY(-5px);
+    box-shadow: 0 0 25px var(--main-color);
+    background-color: var(--main-color);
+}
+/*.hero .content .cta{
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    font-size: 1.6rem;
+    color: #ffff;
+    background: var(--main-color);
+    box-shadow: 0 0 25px var(--main-color);
+    border-radius: 4rem;
+    border: 2px solid transparent;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+} 
+.hero .content .cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px var(--main-color);
+}
+*/
+.text-animation{
+    font-size: 33px;
+    font-weight: 500;
+    min-width: 280px;
+}
+.text-animation span {
+    position: relative;
+}
+.text-animation span::before{
+    content: " Web Developer";
+    color: var(--main-color);
+    animation: words 20s infinite;
+}
+.text-animation span::after{
+    content: "";
+    background-color: var(--bg);
+    position: absolute;
+    width: calc(100% + 8px);
+    height: 100%;
+    border-left: 3px solid var(--bg);
+    right: -8px;
+    animation: cursor 0.8s infinite, typing 20s steps(14) infinite;
+}
+@keyframes cursor{
+    to{
+        border-left: 2px solid var(--main-color);
+    }
+}
+@keyframes words{
+    0%,
+    20%{
+        content: " Frontend Designer";
+    }
+    21%,
+    40%{
+        content: " Web Designer";
+    }
+    41%,
+    60%{
+        content: " UI / UX Designer";
+    }
+    61%,
+    80%{
+        content: " Web Developer";
+    }
+    81%,
+    100%{
+        content: " Software Taster";
+    }
+}
+@keyframes typing{
+    10%,
+    15%,
+    30%,
+    35%,
+    50%,
+    55%,
+    70%,
+    75%,
+    90%,
+    95%{
+        width: 0;
+    }
+    5%,
+    20%,
+    25%,
+    40%,
+    45%,
+    60%,
+    65%,
+    80%,
+    85%{
+        width: calc(100% + 8px);
+    }
+}
+
+/* Skill section */
+.skill, .gallery, .contact {
+    padding: 8rem 7% 1.4rem;
+}
+.skill h2, .gallery h2, .contact h2{
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 3rem;
+}
+.skill h2 span, .gallery h2 span, .contact h2 span{
+    margin-bottom: 3rem;
+    color: var(--primary);
+}
+.skill {
+    background: var(--bg); 
+}
+.skill .row{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+.skill .row .content{
+    background-color: var(--main-color);
+    height: 200px;
+    border-radius: 3rem;
+    border: 5px solid transparent;
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+    flex: 1 1 35rem;
+    padding: 0 1rem;
+}
+.skill .row .content:hover{
+    background: #fff;
+    color: black;
+    border: 5px solid var(--main-color);
+    transform: scale(1.03s);
+}
+.skill .row .content h3{
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.skill .row .content p{
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+
+/*  Gallery section */
+.gallery h2, .contact h2{
+    margin-bottom: 1rem;
+}
+.gallery p, .contact p{
+    text-align: center;
+    max-width: 30rem;
+    margin: auto;
+    font-weight: 100;
+    line-height: 1.6;
+}
+
+.gallery .row{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 5rem;
+    justify-content: center;
+
+}
+.gallery .row {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+.gallery .row .galeri img{
+    border-radius: 5%;
+    width: 300px;
+    margin-right: 20px;
+}
+.gallery .row .galeri .nama{
+    margin: 1rem auto 0.5rem;
+}
+
+
+/* Contact section */
+.contact .row{
+    display: flex;
+    margin-top: 2rem;
+    background-color: #8f5d18;
+}
+.contact .row .map{
+    flex: 1 1 45rem;
+    width: 100%;
+    object-fit: cover;
+}
+.contact .row form {
+    flex: 1 1 45rem;
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.contact .row form .input-grup{
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    background-color:  #ffbc8c;;
+    border: 1px solid #eee;
+    padding-left: 2rem;
+}
+.contact .row form .input-grup input{
+    width: 100%;
+    padding: 2rem;
+    font-size: 1.7rem;
+    background: none;
+    color: #fff;
+}
+.contact .row form .input-grup textarea{
+    resize: none;
+    height: 250px;
+}
+.contact .row form .btn{
+    margin-top: 3rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.7rem;
+    color: #fff;
+    background-color: var(--bg);
+    cursor: pointer;
+}
+
+
+/* Footer */
+footer {
+    background-color: #5e432c;
+    text-align: center;
+    padding: 1rem 0 3rem;
+    margin-top: 3rem;
+}
+
+footer .social{
+    padding: 1rem 0;
+}
+
+footer .social a{
+    color: #fff;
+    margin: 1rem;
+}
+
+footer .social a:hover, footer .link a:hover{
+    color: var(--primary);
+}
+
+footer .link{
+    margin-bottom: 1.4rem;
+}
+
+footer .link a{
+    color: #fff;
+    padding: 0.7rem 1rem;
+}
+
+footer .credit{
+    font-size: 0.8rem;
+}
+
+footer .credit a{
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Media Queris */
+/* Laptop */
+@media (max-width: 1366px) {
+    html {
+        font-size: 75%;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    html {
+        font-size: 62.5%;
+    }
+
+    #hamburger-menu {
+        display: inline-block;
+    }
+    .navbar .navbar-nav {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background-color: #c9c5c5;
+        width: 25rem;
+        height: 100vh;
+        transition: 0.3s;
+    }
+    .navbar .navbar-nav.active {
+        right: 0;
+    }
+    .navbar .navbar-nav a{
+        color: var(--bg);
+        display: block;
+        margin: 1.5rem;
+        padding: 0.5rem;
+        font-size: 2rem;
+    }
+
+    .navbar .navbar-nav a::after{
+        transform-origin: 0 0;
+    }
+
+    .navbar .navbar-nav a:hover::after{
+        transform: scaleX(0.2);
+    }
+
+    .home .row{
+        flex-wrap: wrap;
+    }
+
+    .home .row .img-home img{
+        height: 50rem;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .home .row .content{
+        padding: 0;
+    }
+
+    .home.row .content h3{
+        margin-top: 1rem;
+        font-size: 2rem;
+    }
+
+    .home .row p{
+        font-size: 1.6rem;
+    }
+
+    .gallery p{
+        font-size: 1.2rem;
+    }
+
+    .contact .row {
+        flex-wrap: wrap;
+    }
+
+    .contact .row .map{
+        height: 30rem;
+    }
+
+    .contact .row form{
+        padding-top: 0;
+    }
+}
+
+/* Mobile Phone*/
+@media (max-width: 450px) {
+    html {
+        font-size: 55%;
+    }
+}
+
+#scrollToTop {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px;
+    color: var(--main-color);
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">Frisda</a>
+
+        <nav class="navbar">
+            <a href="#">Home</a>
+            <a href="#">Skill</a>
+            <a href="#">Contact</a>
+            <a href="#">Gallery</a>
+        </nav>
+    </header>
+    <section class="home">
+        <div class="home-content">
+            <h3>Hi, It's Me</h3>
+            <h1>Frisda Ayu</h1>
+            <h3>dan Saya Adalah</h3>
+            <p>Siswa SMKN 1 Majalengka jurusan Rekayasa Perangkat Lunak.
+                <br>Saya berumur 16tahun, dan saya tinggal di Majalengka.
+            </p>
+            <div class="home-sci"></div>
+        </div>
+    </section>
+</body>
+</html>
